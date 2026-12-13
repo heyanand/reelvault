@@ -1,0 +1,14 @@
+services:
+  reelvault:
+    build: .
+    container_name: reelvault
+    restart: unless-stopped
+    ports:
+      - "${REELVAULT_PORT:-8000}:8000"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      - REELVAULT_DATA_DIR=/app/data
+    volumes:
+      - ./data:/app/data

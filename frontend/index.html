@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#FAF8F5" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="ReelVault" />
+  <meta name="description" content="ReelVault — Private semantic and keyword search over your saved Instagram Reels, transcripts, on-screen text, visuals, and captions." />
+  <title>ReelVault — Search Your Saved Instagram Reels</title>
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="/assets/icons/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="brand" id="brand-home" aria-label="ReelVault home">
+        <img src="/assets/icons/icon-192.png" alt="" class="brand-icon" width="32" height="32" />
+        <span class="brand-name">ReelVault</span>
+      </a>
+
+      <div class="header-actions">
+        <button type="button" class="status-pill" id="btn-open-status" aria-label="Vault status and settings">
+          <span class="status-dot" id="status-dot"></span>
+          <span id="status-label">Loading…</span>
+        </button>
+        <button type="button" class="btn btn-primary" id="btn-open-import">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 5v14M5 12h14"/>
+          </svg>
+          <span>Add Reels</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <section class="search-hero" aria-label="Search saved reels">
+      <div class="hero-intro">
+        <h1>Find any saved reel in seconds.</h1>
+        <p class="hero-subtitle">Search across spoken audio, on-screen text, visual scenes, and original captions.</p>
+      </div>
+
+      <div class="search-bar-wrap">
+        <label for="search-input" class="sr-only">Search saved reels</label>
+        <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"/>
+          <path d="m21 21-4.3-4.3"/>
+        </svg>
+        <input
+          type="search"
+          id="search-input"
+          class="search-input"
+          placeholder="Try “spicy garlic noodles”, “flaky skin after retinol”, or “gochugaru”…"
+          autocomplete="off"
+          autocorrect="off"
+          autocapitalize="none"
+          spellcheck="false"
+          enterkeyhint="search"
+        />
+        <button type="button" id="btn-clear-search" class="icon-btn clear-btn hidden" aria-label="Clear search">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+        <kbd class="search-kbd" aria-hidden="true">/</kbd>
+      </div>
+
+      <div class="controls-bar">
+        <div class="control-group" role="group" aria-label="Search mode">
+          <span class="control-label">Mode</span>
+          <div class="segmented" id="mode-segmented">
+            <button type="button" class="seg-btn active" data-mode="hybrid" id="mode-hybrid">Hybrid</button>
+            <button type="button" class="seg-btn" data-mode="semantic" id="mode-semantic">Meaning</button>
+            <button type="button" class="seg-btn" data-mode="keyword" id="mode-keyword">Exact</button>
+          </div>
+        </div>
+
+        <div class="control-group" role="group" aria-label="Search scope">
+          <span class="control-label">Search in</span>
+          <div class="segmented" id="scope-segmented">
+            <button type="button" class="seg-btn active" data-scope="all" id="scope-all">Everything</button>
+            <button type="button" class="seg-btn" data-scope="video" id="scope-video">Video Content</button>
+            <button type="button" class="seg-btn" data-scope="caption" id="scope-caption">Captions</button>
+          </div>
+        </div>
+
+        <div class="control-group sort-group">
+          <label for="sort-select" class="control-label">Sort</label>
+          <select id="sort-select" class="sort-select">
+            <option value="relevance">Best match</option>
+            <option value="saved_desc">Newest saved</option>
+            <option value="saved_asc">Oldest saved</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="quick-prompts" id="quick-prompts" aria-label="Example searches">
+        <span class="prompts-label">Try asking:</span>
+        <button type="button" class="prompt-chip" data-query="spicy garlic noodles">spicy garlic noodles</button>
+        <button type="button" class="prompt-chip" data-query="warm rental lighting no drill">warm rental lighting no drill</button>
+        <button type="button" class="prompt-chip" data-query="stiff neck desk stretch">stiff neck desk stretch</button>
+        <button type="button" class="prompt-chip" data-query="flaky skin after retinol">flaky skin after retinol</button>
+        <button type="button" class="prompt-chip" data-query="hidden coffee Kyoto">hidden coffee Kyoto</button>
+        <button type="button" class="prompt-chip" data-query="gochugaru">gochugaru</button>
+      </div>
+    </section>
+
+    <section class="library-section" aria-label="Saved reels results">
+      <div class="library-toolbar">
+        <div class="collections-strip" id="collections-strip" role="tablist" aria-label="Collections"></div>
+        <div class="results-meta" id="results-meta" aria-live="polite"></div>
+      </div>
+
+      <div class="reels-grid" id="reels-grid"></div>
+
+      <div class="empty-state hidden" id="empty-state">
+        <h2 id="empty-title">No matching reels found</h2>
+        <p id="empty-desc">Try switching to Hybrid mode, broadening your search scope, or adding more saved reels.</p>
+        <div class="empty-actions">
+          <button type="button" class="btn btn-secondary" id="btn-reset-filters">Reset search &amp; filters</button>
+          <button type="button" class="btn btn-primary" id="btn-empty-import">Import saved reels</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Reel Detail Modal / Sheet -->
+  <div class="modal-backdrop hidden" id="detail-modal" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+    <div class="modal-panel detail-panel">
+      <div class="modal-header">
+        <div class="detail-header-meta">
+          <span class="badge badge-collection" id="detail-collection-badge">Saved</span>
+          <span class="detail-author" id="detail-author">@creator</span>
+          <span class="detail-saved-date" id="detail-date"></span>
+        </div>
+        <button type="button" class="icon-btn" id="btn-close-detail" aria-label="Close reel details">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="detail-body">
+        <div class="detail-media-col">
+          <div class="detail-thumb-frame">
+            <img id="detail-thumb" src="" alt="" />
+            <span class="duration-badge hidden" id="detail-duration"></span>
+            <span class="status-badge hidden" id="detail-status"></span>
+          </div>
+          <a id="detail-ig-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-full">
+            <span>Open Reel on Instagram</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+          <div class="detail-media-actions">
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-reanalyze-reel">Re-analyze video</button>
+            <button type="button" class="btn btn-ghost-danger btn-sm" id="btn-delete-reel">Remove</button>
+          </div>
+          <p class="detail-error-banner hidden" id="detail-error"></p>
+        </div>
+
+        <div class="detail-info-col">
+          <h2 id="detail-title" class="detail-title"></h2>
+          <p id="detail-summary" class="detail-summary"></p>
+
+          <div class="detail-tags" id="detail-tags"></div>
+
+          <div class="detail-tabs" role="tablist">
+            <button type="button" class="tab-btn active" data-detail-tab="video" id="tab-btn-video">Video Content</button>
+            <button type="button" class="tab-btn" data-detail-tab="moments" id="tab-btn-moments">Key Moments</button>
+            <button type="button" class="tab-btn" data-detail-tab="caption" id="tab-btn-caption">Caption &amp; Notes</button>
+          </div>
+
+          <div class="detail-tab-panel" id="panel-video">
+            <div class="info-block" id="block-onscreen">
+              <h3>On-Screen Text (OCR)</h3>
+              <p id="detail-onscreen" class="mono-text"></p>
+            </div>
+            <div class="info-block" id="block-transcript">
+              <h3>Spoken Audio Transcript</h3>
+              <p id="detail-transcript"></p>
+            </div>
+            <div class="info-block" id="block-visuals">
+              <h3>Visual Scene Description</h3>
+              <p id="detail-visuals"></p>
+            </div>
+          </div>
+
+          <div class="detail-tab-panel hidden" id="panel-moments">
+            <ol class="moments-list" id="detail-moments"></ol>
+          </div>
+
+          <div class="detail-tab-panel hidden" id="panel-caption">
+            <div class="info-block">
+              <h3>Original Instagram Caption</h3>
+              <p id="detail-caption"></p>
+            </div>
+            <form id="detail-edit-form" class="edit-form">
+              <div class="form-row">
+                <label for="edit-collection">Collection</label>
+                <input type="text" id="edit-collection" list="collections-datalist" placeholder="e.g. Quick Dinners" />
+                <datalist id="collections-datalist"></datalist>
+              </div>
+              <div class="form-row">
+                <label for="edit-notes">Personal Notes (also searchable)</label>
+                <textarea id="edit-notes" rows="3" placeholder="Add your own reminders, e.g. 'Make this for Sunday dinner'…"></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary btn-sm" id="btn-save-edits">Save &amp; Update Search Index</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add / Import Modal -->
+  <div class="modal-backdrop hidden" id="import-modal" role="dialog" aria-modal="true" aria-labelledby="import-modal-title">
+    <div class="modal-panel import-panel">
+      <div class="modal-header">
+        <h2 id="import-modal-title">Add Saved Reels</h2>
+        <button type="button" class="icon-btn" id="btn-close-import" aria-label="Close import modal">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="import-tabs" role="tablist">
+        <button type="button" class="tab-btn active" data-import-tab="url" id="import-tab-url">Paste URLs</button>
+        <button type="button" class="tab-btn" data-import-tab="export" id="import-tab-export">Instagram Export</button>
+        <button type="button" class="tab-btn" data-import-tab="mobile" id="import-tab-mobile">iPhone &amp; Android</button>
+        <button type="button" class="tab-btn" data-import-tab="extension" id="import-tab-extension">Chrome Extension</button>
+      </div>
+
+      <div class="import-body">
+        <!-- Tab 1: Paste URLs -->
+        <form id="form-import-urls" class="import-pane">
+          <p class="pane-desc">Paste one or more Instagram Reel links (one per line). ReelVault fetches the video, transcribes speech, reads on-screen text with Gemini 4 Hydrogen, and indexes it for search.</p>
+          <div class="form-row">
+            <label for="input-urls">Instagram Reel or Post URLs</label>
+            <textarea id="input-urls" rows="4" required placeholder="https://www.instagram.com/reel/C8xYz12AbCd/&#10;https://www.instagram.com/reel/D1aBc34EfGh/"></textarea>
+          </div>
+          <div class="form-grid-2">
+            <div class="form-row">
+              <label for="input-url-collection">Collection</label>
+              <input type="text" id="input-url-collection" list="collections-datalist" value="Saved" placeholder="e.g. Quick Dinners" />
+            </div>
+            <div class="form-row">
+              <label for="input-url-notes">Optional Notes</label>
+              <input type="text" id="input-url-notes" placeholder="e.g. Try this weekend" />
+            </div>
+          </div>
+          <div class="form-row">
+            <label for="input-url-caption">Optional Caption (if private reel)</label>
+            <input type="text" id="input-url-caption" placeholder="Paste caption if the reel is from a private account" />
+          </div>
+          <div class="form-footer">
+            <button type="submit" class="btn btn-primary" id="btn-submit-urls">Add &amp; Queue for AI Indexing</button>
+          </div>
+        </form>
+
+        <!-- Tab 2: Instagram Data Export -->
+        <form id="form-import-export" class="import-pane hidden">
+          <p class="pane-desc">Bulk import your entire backlog safely using Instagram's official data download. Supports <code>saved_posts.json</code>, <code>saved_collections.json</code>, or the full <code>.zip</code> archive.</p>
+
+          <label class="dropzone" id="export-dropzone" for="input-export-file">
+            <input type="file" id="input-export-file" accept=".json,.zip,.txt" class="sr-only" />
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="17 8 12 3 7 8"/>
+              <line x1="12" y1="3" x2="12" y2="15"/>
+            </svg>
+            <strong id="dropzone-filename">Choose Instagram export file (.json or .zip)</strong>
+            <span>or drag and drop here</span>
+          </label>
+
+          <label class="checkbox-row">
+            <input type="checkbox" id="input-export-analyze" checked />
+            <span>Automatically queue imported reels for video download &amp; Gemini 4 Hydrogen analysis</span>
+          </label>
+
+          <details class="help-accordion">
+            <summary>How to download your Saved Reels from Instagram</summary>
+            <ol>
+              <li>Open Instagram → <strong>Settings &amp; Activity</strong> → <strong>Accounts Center</strong> → <strong>Your information and permissions</strong>.</li>
+              <li>Tap <strong>Download your information</strong> → <strong>Some of your information</strong>.</li>
+              <li>Check <strong>Saved</strong>, select format <strong>JSON</strong> (not HTML), and request download.</li>
+              <li>Upload the downloaded <code>.zip</code> directly here (or <code>your_instagram_activity/saved/saved_posts.json</code>).</li>
+            </ol>
+          </details>
+
+          <div class="form-footer">
+            <button type="submit" class="btn btn-primary" id="btn-submit-export">Import Saved Reels</button>
+          </div>
+        </form>
+
+        <!-- Tab 3: iPhone & Android Mobile Share -->
+        <div id="pane-import-mobile" class="import-pane hidden">
+          <p class="pane-desc">Save reels straight from the Instagram app on both <strong>iPhone (iOS)</strong> and <strong>Android (Pixel / Chrome)</strong>.</p>
+
+          <div class="mobile-guide-card">
+            <h3>iPhone (iOS Safari + Apple Shortcuts)</h3>
+            <ol class="steps-list">
+              <li>Open this page in <strong>Safari</strong>, tap <strong>Share → Add to Home Screen</strong> for the full-screen app.</li>
+              <li>For one-tap sharing inside Instagram, open Apple's <strong>Shortcuts</strong> app → create a shortcut named <strong>Save to ReelVault</strong> and enable <strong>Show in Share Sheet</strong> (accepts URLs &amp; Text).</li>
+              <li>Add one action: <strong>Get Contents of URL</strong> → Method <code>POST</code> → Request Body <code>JSON</code> with key <code>url</code> set to <em>Shortcut Input</em> (add header <code>X-Vault-Token</code> if auth is enabled).</li>
+            </ol>
+            <div class="server-copy-box">
+              <div>
+                <span class="copy-label">iOS Shortcut Endpoint</span>
+                <code id="shortcut-url-display">http://localhost:8000/api/import/shortcut</code>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-shortcut-url">Copy</button>
+            </div>
+          </div>
+
+          <div class="mobile-guide-card">
+            <h3>Android / Pixel (Chrome PWA)</h3>
+            <ol class="steps-list">
+              <li>Open this page in <strong>Chrome</strong> and tap <strong>Menu (⋮) → Add to Home screen → Install</strong>.</li>
+              <li>In the Instagram app, tap <strong>Share → ReelVault</strong> on any reel—it opens pre-filled and ready to save in one tap.</li>
+            </ol>
+          </div>
+        </div>
+
+        <!-- Tab 4: Chrome Extension -->
+        <div id="pane-import-extension" class="import-pane hidden">
+          <p class="pane-desc">Sync directly while logged into Instagram Web—great for grabbing saved collections, thumbnails, and newly saved reels with one click.</p>
+
+          <div class="server-copy-box">
+            <div>
+              <span class="copy-label">Your ReelVault Server URL</span>
+              <code id="server-url-display">http://localhost:8000</code>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-server-url">Copy URL</button>
+          </div>
+
+          <ol class="steps-list">
+            <li>Open Chrome and go to <code>chrome://extensions</code>.</li>
+            <li>Enable <strong>Developer mode</strong> in the top-right corner.</li>
+            <li>Click <strong>Load unpacked</strong> and select the <code>reelvault/extension</code> folder.</li>
+            <li>Open <code>instagram.com/&lt;username&gt;/saved/</code>, click the ReelVault extension icon, paste the server URL above, and click <strong>Auto-Scroll &amp; Sync</strong>.</li>
+          </ol>
+        </div>
+
+        <div class="import-feedback hidden" id="import-feedback" role="status"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Vault Status & Settings Modal -->
+  <div class="modal-backdrop hidden" id="status-modal" role="dialog" aria-modal="true" aria-labelledby="status-modal-title">
+    <div class="modal-panel status-panel">
+      <div class="modal-header">
+        <h2 id="status-modal-title">Vault Status &amp; AI Settings</h2>
+        <button type="button" class="icon-btn" id="btn-close-status" aria-label="Close status modal">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="status-body">
+        <div class="status-banner" id="ai-mode-banner"></div>
+
+        <div class="thinking-control-box">
+          <div class="thinking-header">
+            <span class="thinking-title">Gemini 4 Hydrogen Thinking Level</span>
+            <span class="thinking-active-badge" id="thinking-level-badge">high</span>
+          </div>
+          <div class="segmented thinking-segmented" id="thinking-segmented" role="group" aria-label="Gemini 4 Hydrogen thinking level">
+            <button type="button" class="seg-btn" data-thinking="low" id="thinking-low">Low</button>
+            <button type="button" class="seg-btn" data-thinking="medium" id="thinking-medium">Medium</button>
+            <button type="button" class="seg-btn active" data-thinking="high" id="thinking-high">High</button>
+            <button type="button" class="seg-btn" data-thinking="xhigh" id="thinking-xhigh">XHigh</button>
+          </div>
+          <p class="thinking-hint" id="thinking-hint">High (default): Best balance of visual detail, OCR accuracy, and reasoning for reels.</p>
+        </div>
+
+        <div class="stats-grid" id="stats-grid">
+          <div class="stat-cell">
+            <span class="stat-num" id="stat-total">0</span>
+            <span class="stat-label">Total Saved</span>
+          </div>
+          <div class="stat-cell">
+            <span class="stat-num" id="stat-indexed">0</span>
+            <span class="stat-label">Indexed</span>
+          </div>
+          <div class="stat-cell">
+            <span class="stat-num" id="stat-processing">0</span>
+            <span class="stat-label">In Queue</span>
+          </div>
+          <div class="stat-cell">
+            <span class="stat-num" id="stat-errors">0</span>
+            <span class="stat-label">Needs Retry</span>
+          </div>
+        </div>
+
+        <div class="settings-actions">
+          <button type="button" class="btn btn-secondary" id="btn-analyze-pending">Process Pending / Retry Errors</button>
+          <button type="button" class="btn btn-secondary" id="btn-reindex-all">Re-index All Embeddings</button>
+          <button type="button" class="btn btn-secondary" id="btn-seed-demo">Restore Demo Reels</button>
+          <button type="button" class="btn btn-ghost-danger" id="btn-clear-demo">Remove Demo Reels</button>
+        </div>
+
+        <div class="form-row token-row">
+          <label for="input-vault-token">Optional Access Token (if set in <code>VAULT_ACCESS_TOKEN</code>)</label>
+          <div class="inline-field">
+            <input type="password" id="input-vault-token" placeholder="Leave blank if running locally without auth" />
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-save-token">Save</button>
+          </div>
+        </div>
+
+        <div class="tips-box">
+          <strong>Mobile access on iPhone &amp; Android (Pixel):</strong>
+          <p>Run ReelVault via Docker on a home PC/NAS and connect over local Wi-Fi or Tailscale. Install it via <em>Add to Home Screen</em> in iOS Safari or Android Chrome, and see <strong>Add Reels → iPhone &amp; Android</strong> to enable one-tap sharing from Instagram.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

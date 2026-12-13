@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>ReelVault Sync</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="popup-header">
+    <div class="brand">
+      <img src="icons/icon48.png" alt="" width="24" height="24" />
+      <span>ReelVault Sync</span>
+    </div>
+    <button type="button" id="btn-open-vault" class="link-btn">Open Vault ↗</button>
+  </header>
+
+  <main class="popup-main">
+    <p class="hint" id="page-hint">Open Instagram Saved Reels or any Reel to sync into your private search vault.</p>
+
+    <div class="field">
+      <label for="server-url">ReelVault Server URL</label>
+      <input type="url" id="server-url" placeholder="http://localhost:8000" />
+    </div>
+
+    <div class="field-row">
+      <div class="field">
+        <label for="collection-override">Collection (optional)</label>
+        <input type="text" id="collection-override" placeholder="Auto-detect" />
+      </div>
+      <div class="field">
+        <label for="access-token">Token (optional)</label>
+        <input type="password" id="access-token" placeholder="If set" />
+      </div>
+    </div>
+
+    <div class="actions">
+      <button type="button" id="btn-sync-visible" class="btn btn-primary">Sync Visible Reels</button>
+      <button type="button" id="btn-autoscroll-sync" class="btn btn-secondary">Auto-Scroll &amp; Sync Page</button>
+    </div>
+
+    <div class="status-box hidden" id="status-box" role="status"></div>
+  </main>
+
+  <script src="popup.js"></script>
+</body>
+</html>

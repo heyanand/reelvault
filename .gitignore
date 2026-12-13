@@ -1,0 +1,22 @@
+# Environment & secrets
+.env
+data/cookies.txt
+
+# Local runtime database & downloaded media
+data/*.db
+data/*.db-wal
+data/*.db-shm
+data/videos/
+data/thumbs/
+
+# Python virtual environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# OS files
+.DS_Store
+Thumbs.db
